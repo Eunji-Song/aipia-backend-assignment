@@ -1,0 +1,43 @@
+spring:
+    application:
+        name: assignment
+    h2:
+        console:
+            # http://localhost:8080/h2-console ???
+            enabled: true
+            path: /h2-console
+
+    datasource:
+        driver-class-name: org.h2.Driver
+        # 1?? ???? ?? (? ?? ??? ? DB ?? ? ??)
+        url: jdbc:h2:mem:testdb;MODE=MYSQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+        # 2?? IntelliJ?? ?? ??? TCP ?? (??? ??? ??)
+        # url: jdbc:h2:tcp://localhost:9092/mem:testdb;MODE=MYSQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+        # 3?? ? ?? ??? ???? ?? ??
+        # url: jdbc:h2:file:./data/testdb;MODE=MYSQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+        username: sa
+        password: 1234
+
+    jpa:
+        hibernate:
+            ddl-auto: update
+        properties:
+            hibernate:
+                format_sql: true
+                dialect: org.hibernate.dialect.H2Dialect
+        show-sql: true
+
+
+
+    output:
+        ansi:
+            enabled: always
+
+logging:
+    level:
+        org.hibernate.SQL: debug
+        org.hibernate.type.descriptor.sql: trace
+
+
+server:
+    port: 8080
